@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\CourseController;
+use App\Http\Controllers\EnrrollmentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TeacherController;
@@ -26,6 +28,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('students', [StudentController::class, 'index'])->name('students.index');
     Route::get('teachers', [TeacherController::class, 'index'])->name('teachers.index');
+    Route::get('course', [CourseController::class, 'index'])->name('course.index');
+    Route::get('course/create', [CourseController::class, 'create'])->name('course.create');
+    Route::get('enrrollment', [EnrrollmentController::class, 'index'])->name('enrrollment.index');
+    Route::get('enrrollment/create', [EnrrollmentController::class, 'create'])->name('enrrollment.create');
 });
 
 require __DIR__.'/auth.php';
