@@ -6,6 +6,8 @@ import DropdownLink from '@/Components/DropdownLink.vue';
 import NavLink from '@/Components/NavLink.vue';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink.vue';
 import { Link } from '@inertiajs/vue3';
+const drawer = ref(true)
+const rail = ref(true)
 
 const showingNavigationDropdown = ref(false);
 </script>
@@ -87,6 +89,54 @@ const showingNavigationDropdown = ref(false);
                                 </Dropdown>
                             </div>
                         </div>
+
+                        <v-card>
+                            <v-layout>
+                                <v-navigation-drawer
+                                    v-model="drawer"
+                                    :rail="rail"
+                                    permanent
+                                    @click="rail = false"
+                                >
+                                    <v-list>
+                                        <v-list-item
+                                            prepend-avatar="https://randomuser.me/api/portraits/men/85.jpg"
+                                            title="John Leider"
+                                        >
+                                            <template v-slot:append>
+                                                <v-btn
+                                                    icon="mdi-chevron-left"
+                                                    variant="text"
+                                                    @click.stop="rail = !rail"
+                                                ></v-btn>
+                                            </template>
+                                        </v-list-item>
+                                    </v-list>
+
+                                    <v-divider></v-divider>
+
+                                    <v-list density="compact" nav>
+                                        <v-list-item
+                                            prepend-icon="mdi-home-city"
+                                            title="Home"
+                                            value="home"
+                                        ></v-list-item>
+                                        <v-list-item
+                                            prepend-icon="mdi-account"
+                                            title="My Account"
+                                            value="account"
+                                        ></v-list-item>
+                                        <v-list-item
+                                            prepend-icon="mdi-account-group-outline"
+                                            title="Users"
+                                            value="users"
+                                        ></v-list-item>
+                                    </v-list>
+                                </v-navigation-drawer>
+                                <v-main style="height: 250px"></v-main>
+                            </v-layout>
+                        </v-card>
+
 
                         <!-- Hamburger -->
                         <div class="-me-2 flex items-center sm:hidden">
@@ -195,4 +245,44 @@ const showingNavigationDropdown = ref(false);
             </main>
         </div>
     </div>
+    <v-navigation-drawer
+        expand-on-hover
+        rail
+        permanent
+        app
+    >
+        <v-list>
+            <v-list-item
+                prepend-avatar="https://randomuser.me/api/portraits/women/85.jpg"
+                :title="$page.props.auth.user.name"
+                :subtitle="$page.props.auth.user.email"
+            />
+        </v-list>
+
+        <v-divider />
+
+        <v-list density="compact" nav>
+            <v-list-item
+                prepend-icon="mdi-view-dashboard"
+                title="Dashboard"
+                :to="route('dashboard')"
+            />
+            <v-list-item
+                prepend-icon="mdi-folder"
+                title="My Files"
+                :to="route('dashboard')"
+            />
+            <v-list-item
+                prepend-icon="mdi-account-multiple"
+                title="Shared"
+                :to="route('dashboard')"
+            />
+            <v-list-item
+                prepend-icon="mdi-star"
+                title="Starred"
+                :to="route('dashboard')"
+            />
+        </v-list>
+    </v-navigation-drawer>
+
 </template>
